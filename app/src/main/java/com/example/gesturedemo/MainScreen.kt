@@ -49,9 +49,23 @@ fun MainScreen(onNavigate: (String) -> Unit) {
         }
 
         Button(
-            onClick = { onNavigate("zoom") }
+            onClick = { onNavigate("zoom") },
+            modifier = Modifier.padding(bottom = 16.dp)
         ) {
             Text("Zoom (Scale)", fontSize = 18.sp)
+        }
+
+        Button(
+            onClick = { onNavigate("rotate") },
+            modifier = Modifier.padding(bottom = 16.dp)
+        ) {
+            Text("Rotate", fontSize = 18.sp)
+        }
+
+        Button(
+            onClick = { onNavigate("combined") }
+        ) {
+            Text("🎯 Все жесты вместе", fontSize = 18.sp)
         }
     }
 }

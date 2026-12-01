@@ -40,5 +40,7 @@ fun AppNavigation() {
         "longpress" -> LongPressDemoScreen()
         "drag" -> DragDemoScreen()
         "zoom" -> ZoomDemoScreen()
+        "rotate" -> RotateDemoScreen()
+        "combined" -> CombinedDemoScreen()
     }
 }
