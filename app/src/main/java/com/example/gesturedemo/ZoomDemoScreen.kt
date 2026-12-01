@@ -17,7 +17,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -25,6 +24,7 @@ import androidx.compose.ui.unit.sp
 @Composable
 fun ZoomDemoScreen() {
     var scale by remember { mutableStateOf(1f) }
+    val baseSize = 200.dp
 
     Column(
         modifier = Modifier.fillMaxSize(),
@@ -37,16 +37,20 @@ fun ZoomDemoScreen() {
             modifier = Modifier.padding(bottom = 32.dp)
         )
 
+        Text(
+            text = "Используй два пальца (или Ctrl+Shift+колесико на эмуляторе)",
+            fontSize = 14.sp,
+            color = Color.Gray,
+            modifier = Modifier.padding(bottom = 16.dp)
+        )
+
         Box(
             modifier = Modifier
-                .size(200.dp)
+                .size(baseSize * scale)
                 .background(Color.Magenta)
-                .graphicsLayer(scaleX = scale, scaleY = scale)
                 .pointerInput(Unit) {
-                    detectTransformGestures { _, pan, zoom, _ ->
-                        // zoom возвращает коэффициент изменения (например, 1.1 или 0.9)
+                    detectTransformGestures { _, _, zoom, _ ->
                         scale *= zoom
-                        // Ограничим масштаб, чтобы квадрат не исчезал и не становился гигантским
                         scale = scale.coerceIn(0.5f, 5f)
                     }
                 }
