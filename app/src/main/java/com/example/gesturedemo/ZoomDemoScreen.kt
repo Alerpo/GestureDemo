@@ -51,7 +51,8 @@ fun ZoomDemoScreen() {
                 .pointerInput(Unit) {
                     detectTransformGestures { _, _, zoom, _ ->
                         scale *= zoom
-                        scale = scale.coerceIn(0.5f, 5f)()
+                        scale = scale.coerceIn(0.5f, 5f)
+                    }
                 }
         )
     }
