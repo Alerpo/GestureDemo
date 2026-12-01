@@ -42,9 +42,16 @@ fun MainScreen(onNavigate: (String) -> Unit) {
         }
 
         Button(
-            onClick = { onNavigate("drag") }
+            onClick = { onNavigate("drag") },
+            modifier = Modifier.padding(bottom = 16.dp)
         ) {
             Text("Drag", fontSize = 18.sp)
+        }
+
+        Button(
+            onClick = { onNavigate("zoom") }
+        ) {
+            Text("Zoom (Scale)", fontSize = 18.sp)
         }
     }
 }
